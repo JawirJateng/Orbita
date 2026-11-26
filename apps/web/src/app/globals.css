@@ -1,0 +1,471 @@
+@import "tailwindcss";
+
+/*
+ * ORBITA design tokens — ORBITA_DESIGN.md §4/§5.
+ * Single dark identity: there is no light theme on purpose.
+ */
+:root {
+  --orbita-void: #000000;
+  --orbita-black: #000000;
+  --orbita-surface: #101214;
+  --orbita-surface-raised: #171a1d;
+  --orbita-border: #292d31;
+  --orbita-grid: #202326;
+  --orbita-text: #f5f5f2;
+  --orbita-text-secondary: #b0b4b8;
+  --orbita-muted: #85898d;
+  --orbita-live: #35d07f;
+  --orbita-info: #75b9ff;
+  --orbita-warning: #f2b84b;
+  --orbita-danger: #f06a6a;
+  --orbita-action: #f5f5f2;
+  --orbita-action-text: #080a0b;
+
+  --font-sans: var(--font-geist-sans), "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+
+  --radius: 4px;
+  --radius-sm: 2px;
+}
+
+@theme inline {
+  --color-void: var(--orbita-void);
+  --color-black: var(--orbita-black);
+  --color-surface: var(--orbita-surface);
+  --color-raised: var(--orbita-surface-raised);
+  --color-line: var(--orbita-border);
+  --color-grid: var(--orbita-grid);
+  --color-fg: var(--orbita-text);
+  --color-fg-2: var(--orbita-text-secondary);
+  --color-muted: var(--orbita-muted);
+  --color-live: var(--orbita-live);
+  --color-info: var(--orbita-info);
+  --color-warning: var(--orbita-warning);
+  --color-danger: var(--orbita-danger);
+  --color-action: var(--orbita-action);
+  --color-action-fg: var(--orbita-action-text);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --radius-orbita: var(--radius);
+}
+
+* {
+  border-color: var(--orbita-border);
+}
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--orbita-black);
+  /* Scrim over the HUD grid backdrop: grid reads as texture, not a pattern. */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.88)),
+    url("/grid-hud.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--orbita-text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--orbita-text);
+  color: var(--orbita-action-text);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--orbita-info);
+  outline-offset: 2px;
+}
+
+/* ---------- typography helpers ---------- */
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.eyebrow,
+.micro-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--orbita-muted);
+}
+
+.micro {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Hero headline: Inter Bold. */
+.display {
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* Secondary hero line: IBM Plex Mono. */
+.subhead {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.h3 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+/* Subheadlines: IBM Plex Mono at 500. */
+.subhead {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.prose-body {
+  line-height: 1.65;
+  color: var(--orbita-text-secondary);
+}
+
+/* ---------- controls ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  white-space: nowrap;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.btn-primary {
+  background: var(--orbita-action);
+  color: var(--orbita-action-text);
+  border-color: var(--orbita-action);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #d9d9d5;
+  border-color: #d9d9d5;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--orbita-border);
+  color: var(--orbita-text);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--orbita-surface-raised);
+  border-color: #3a3f44;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--orbita-text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--orbita-text);
+  background: var(--orbita-surface-raised);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: color-mix(in srgb, var(--orbita-danger) 45%, transparent);
+  color: var(--orbita-danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--orbita-danger) 12%, transparent);
+}
+
+.btn-sm {
+  min-height: 1.75rem;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.75rem;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  background: var(--orbita-void);
+  border: 1px solid var(--orbita-border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.65rem;
+  font-size: 0.875rem;
+  color: var(--orbita-text);
+  transition: border-color 160ms ease;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--orbita-muted);
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--orbita-info);
+  outline: 1.5px solid var(--orbita-info);
+  outline-offset: 1px;
+}
+
+.select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--orbita-muted) 50%),
+    linear-gradient(135deg, var(--orbita-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orbita-text-secondary);
+}
+
+/* ---------- surfaces ---------- */
+
+.panel {
+  background: var(--orbita-surface);
+  border: 1px solid var(--orbita-border);
+  border-radius: var(--radius);
+}
+
+.panel-flush {
+  background: var(--orbita-surface);
+  border: 1px solid var(--orbita-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+/* ---------- data display ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--orbita-border);
+  padding: 0.1rem 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--orbita-text-secondary);
+  white-space: nowrap;
+}
+
+.badge-success {
+  border-color: color-mix(in srgb, var(--orbita-live) 40%, transparent);
+  color: var(--orbita-live);
+}
+
+.badge-warning {
+  border-color: color-mix(in srgb, var(--orbita-warning) 40%, transparent);
+  color: var(--orbita-warning);
+}
+
+.badge-danger {
+  border-color: color-mix(in srgb, var(--orbita-danger) 40%, transparent);
+  color: var(--orbita-danger);
+}
+
+.badge-accent {
+  border-color: color-mix(in srgb, var(--orbita-info) 40%, transparent);
+  color: var(--orbita-info);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--orbita-muted);
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--orbita-border);
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 0.55rem 0.65rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--orbita-border) 55%, transparent);
+  vertical-align: top;
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--orbita-surface-raised) 60%, transparent);
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.link {
+  color: var(--orbita-info);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--orbita-surface) 25%,
+    var(--orbita-surface-raised) 50%,
+    var(--orbita-surface) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- technical visual language (§9) ---------- */
+
+.grid-lines {
+  background-image:
+    linear-gradient(to right, var(--orbita-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--orbita-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.grid-fade {
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 40%, transparent 100%);
+}
+
+.map-shell {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--orbita-border);
+  background: var(--orbita-surface);
+}
+
+.maplibregl-ctrl-attrib,
+.maplibregl-ctrl-attrib a {
+  font-size: 10px;
+}
+
+.maplibregl-popup-content {
+  background: var(--orbita-surface-raised);
+  color: var(--orbita-text);
+  border: 1px solid var(--orbita-border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.65rem;
+  font-size: 0.75rem;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--orbita-surface-raised) !important;
+  border-bottom-color: var(--orbita-surface-raised) !important;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--orbita-border) transparent;
+}
+
+/* ---------- image protection: deterrent against drag/right-click, not a download barrier ---------- */
+
+.protected-image {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

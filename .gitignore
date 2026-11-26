@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# runtime data
+apps/api/var/
+apps/web/.env*.local
+*.sqlite3
+*.db
+
+# tooling
+coverage/
+htmlcov/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db
+
+# python build artifacts
+*.egg-info/
