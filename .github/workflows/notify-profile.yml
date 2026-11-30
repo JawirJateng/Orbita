@@ -1,0 +1,23 @@
+name: Notify profile
+
+on:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send repository_dispatch to the profile repository
+        env:
+          TOKEN: ${{ secrets.PROFILE_DISPATCH_TOKEN }}
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "User-Agent: profile-dispatch" \
+            "https://api.github.com/repos/JawirJateng/JawirJateng/dispatches" \
+            -d '{"event_type":"profile-update"}'
